@@ -4,6 +4,7 @@
 \alias{one_box}
 \alias{one_box.numeric}
 \alias{one_box.character}
+\alias{one_box.mkinmod}
 \alias{one_box.mkinfit}
 \title{Create a time series of decline data}
 \usage{
@@ -12,6 +13,16 @@ one_box(x, ini, ..., t_end = 100, res = 0.01)
 \method{one_box}{numeric}(x, ini = 1, ..., t_end = 100, res = 0.01)
 
 \method{one_box}{character}(x, ini = 1, parms, ..., t_end = 100, res = 0.01)
+
+\method{one_box}{mkinmod}(
+  x,
+  ini = c(1, rep(0, length(x$diffs) - 1)),
+  odeparms,
+  solution_type = "deSolve",
+  ...,
+  t_end = 100,
+  res = 0.01
+)
 
 \method{one_box}{mkinfit}(x, ini = "model", ..., t_end = 100, res = 0.01)
 }
@@ -35,6 +46,10 @@ all observed variables.}
 \item{res}{Resolution of the time series}
 
 \item{parms}{A named numeric vector containing the model parameters}
+
+\item{odeparms}{Will be passed to \link[mkin:mkinpredict]{mkinpredict}}
+
+\item{solution_type}{Will be passed to \link[mkin:mkinpredict]{mkinpredict}}
 }
 \value{
 An object of class \code{one_box}, inheriting from \link{ts}.
@@ -58,4 +73,12 @@ m_2 <- mkinmod(parent = mkinsub("SFO", "m1"), m1 = mkinsub("SFO"))
 fit_2 <- mkinfit(m_2, FOCUS_2006_D, quiet = TRUE)
 pred_2 <- one_box(fit_2, ini = "model")
 plot(pred_2)
+library(mkin)
+SFO_SFO <- mkinmod(
+  parent = mkinsub("SFO", to = "m1"),
+  m1 = mkinsub("SFO"))
+c_0 = c(parent = 100, m1 = 0)
+deg_parms = c(k_parent = 0.15, f_parent_to_m1 = 0.5, k_m1 = 0.01)
+sfo_sfo_box <- one_box(SFO_SFO, odeparms = deg_parms, ini = c_0)
+head(sfo_sfo_box)
 }
