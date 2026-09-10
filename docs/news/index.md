@@ -2,6 +2,12 @@
 
 ## version 0.6.5
 
+- Add a `one_box` method for `mkinmod` objects to facilitate generating
+  `sawtooth` curves also for metabolites
+
+- R/pfm_degradation.R: Fix using an mkinmod model and add an SFO-SFO
+  example
+
 - R/PEC_sw_drift.R: Support specifying units for distances and widths
   using the units package.
 
