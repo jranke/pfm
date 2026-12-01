@@ -2,7 +2,7 @@ Package: pfm
 Type: Package
 Title: Utilities for Pesticide Fate Modelling
 Version: 0.6.5
-Date: 2026-09-10
+Date: 2026-12-01
 Authors@R: c(
   person("Johannes Ranke", email = "johannes.ranke@agroscope.admin.ch",
     role = c("aut", "cre"),
@@ -27,4 +27,4 @@ Encoding: UTF-8
 URL: https://pkgdown.jrwb.de/pfm, https://github.com/jranke/pfm, http://jranke.github.io/pfm/
 Additional_repositories: https://agroscope-ch.r-universe.dev, https://jranke.r-universe.dev
 Roxygen: list(markdown = TRUE, r6 = TRUE)
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.0
