@@ -112,6 +112,10 @@ PEC_sw_exposit_runoff <- function(rate, interception = 0, Koc,
   V_flowing_ditch_runoff <- dilution * (V_ditch + V_runoff)
   
   f_runoff_exposit <- function(Koc) {
+        if (is.na(Koc)) {
+      warning("No Koc supplied: Runoff PEC returning NA")
+      return(c(dissolved = NA_real_, bound = NA_real_))
+    }
     Koc_breaks <- c(pfm::perc_runoff_exposit$Koc_lower_bound, set_units(Inf, "L/kg"))
     Koc_classes <- as.character(cut(Koc, Koc_breaks, labels = rownames(pfm::perc_runoff_exposit)))
     perc_runoff <- pfm::perc_runoff_exposit[Koc_classes, c("dissolved", "bound")]
@@ -197,8 +201,10 @@ PEC_sw_exposit_drainage <- function(rate, interception = 0,
 
   mobility <- match.arg(mobility)
   if (is.na(mobility)) {
-    if (is.na(Koc)) stop("Koc is needed if the mobility is not specified")
-    else {
+    
+    if(is.na(Koc)) {
+      warning("No Koc nor mobility supplied: Drainage PEC returning NA")
+      } else {
       if (Koc > set_units(550, "L/kg")) mobility = "low"
       else mobility = "high"
     }
@@ -208,7 +214,10 @@ PEC_sw_exposit_drainage <- function(rate, interception = 0,
   V_flowing_ditch_drainage <- dilution * V_ditch_drainage
 
   # Gesamtaustrag (total fraction of the residue drained)
-  if (mobility == "low") {
+if (is.na(mobility)) {
+    f_drainage_total <- c(spring = NA_real_, 
+                          autumn = NA_real_)
+  } else if (mobility == "low") {
     f_drainage_total <- c(spring = 0.01 * 1e-2,
                           autumn = 0.05 * 1e-2)
   } else {
