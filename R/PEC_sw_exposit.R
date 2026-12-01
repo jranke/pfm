@@ -112,6 +112,10 @@ PEC_sw_exposit_runoff <- function(rate, interception = 0, Koc,
   V_flowing_ditch_runoff <- dilution * (V_ditch + V_runoff)
   
   f_runoff_exposit <- function(Koc) {
+        if (is.na(Koc)) {
+      warning("No Koc supplied: Runoff PEC returning NA")
+      return(c(dissolved = NA_real_, bound = NA_real_))
+    }
     Koc_breaks <- c(pfm::perc_runoff_exposit$Koc_lower_bound, set_units(Inf, "L/kg"))
     Koc_classes <- as.character(cut(Koc, Koc_breaks, labels = rownames(pfm::perc_runoff_exposit)))
     perc_runoff <- pfm::perc_runoff_exposit[Koc_classes, c("dissolved", "bound")]
