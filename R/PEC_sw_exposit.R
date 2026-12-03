@@ -55,7 +55,9 @@
 #' @param rate Application rate in g/ha or with a compatible unit specified
 #' with the units package
 #' @param interception The fraction intercepted by the crop
-#' @param Koc The sorption coefficient to soil organic carbon
+#' @param Koc The sorption coefficient to soil organic carbon. By default the 
+#'   function will issue a warning when Koc is missing unless `warn_missing_Koc`
+#'   is FALSE, which might be usefull for the processing of large datasets.
 #' @param DT50 The soil half-life in days
 #' @param t_runoff The time between application and the runoff event, where degradation occurs, in days
 #' @param exposit_reduction_version The version of the reduction factors to be used. "3.02" is the current
@@ -84,7 +86,8 @@ PEC_sw_exposit_runoff <- function(rate, interception = 0, Koc,
   DT50 = set_units(Inf, "d"), 
   t_runoff = set_units(3, "days"),
   exposit_reduction_version = c("3.02", "3.01a", "3.01a2", "2.0"),
-  V_ditch = set_units(30, "m3"), V_event = set_units(100, "m3"), dilution = 2)
+  V_ditch = set_units(30, "m3"), V_event = set_units(100, "m3"), dilution = 2,
+  warn_missing_Koc = TRUE)
 {
   # Set default units if not specified
   if (!inherits(rate, "units")) rate <- set_units(rate, "g/ha")
@@ -113,7 +116,7 @@ PEC_sw_exposit_runoff <- function(rate, interception = 0, Koc,
   
   f_runoff_exposit <- function(Koc) {
         if (is.na(Koc)) {
-      warning("No Koc supplied: Runoff PEC returning NA")
+          if(warn_missing_Koc) {warning("No Koc supplied: Runoff PEC returning NA")}
       return(c(dissolved = NA_real_, bound = NA_real_))
     }
     Koc_breaks <- c(pfm::perc_runoff_exposit$Koc_lower_bound, set_units(Inf, "L/kg"))
@@ -158,7 +161,9 @@ PEC_sw_exposit_runoff <- function(rate, interception = 0, Koc,
 #' @param rate The application rate in g/ha
 #' @param interception The fraction intercepted by the crop
 #' @param Koc The sorption coefficient to soil organic carbon used to determine the mobility. A trigger
-#'   value of 550 L/kg is used in order to decide if Koc >> 500.
+#'   value of 550 L/kg is used in order to decide if Koc >> 500. By default the 
+#'   function will issue a warning if Koc is missing unless `warn_missing_Koc`
+#'   is FALSE, which might be usefull for the processing of large datasets.
 #' @param mobility Overrides what is determined from the Koc.
 #' @param DT50 The soil half-life in days
 #' @param t_drainage The time between application and the drainage event, where degradation occurs, in days
@@ -184,7 +189,8 @@ PEC_sw_exposit_drainage <- function(rate, interception = 0,
   DT50 = set_units(Inf, "d"), 
   t_drainage = set_units(3, "days"),
   V_ditch = set_units(30, "m3"), 
-  V_drainage = set_units(c(spring = 10, autumn = 100), "m3"), dilution = 2)
+  V_drainage = set_units(c(spring = 10, autumn = 100), "m3"), dilution = 2,
+  warn_missing_Koc = TRUE)
 {
   # Set default units if not specified
   if (!inherits(rate, "units")) rate <- set_units(rate, "g/ha")
@@ -203,6 +209,7 @@ PEC_sw_exposit_drainage <- function(rate, interception = 0,
   if (is.na(mobility)) {
     
     if(is.na(Koc)) {
+      if(warn_missing_Koc)
       warning("No Koc nor mobility supplied: Drainage PEC returning NA")
       } else {
       if (Koc > set_units(550, "L/kg")) mobility = "low"
