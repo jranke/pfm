@@ -57,7 +57,7 @@
 #' @param interception The fraction intercepted by the crop
 #' @param Koc The sorption coefficient to soil organic carbon. By default the 
 #'   function will issue a warning when Koc is missing unless `warn_missing_Koc`
-#'   is FALSE, which might be usefull for the processing of large datasets.
+#'   is FALSE, which might be useful for the processing of large datasets.
 #' @param DT50 The soil half-life in days
 #' @param t_runoff The time between application and the runoff event, where degradation occurs, in days
 #' @param exposit_reduction_version The version of the reduction factors to be used. "3.02" is the current
