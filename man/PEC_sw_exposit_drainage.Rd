@@ -17,7 +17,8 @@ PEC_sw_exposit_drainage(
   t_drainage = set_units(3, "days"),
   V_ditch = set_units(30, "m3"),
   V_drainage = set_units(c(spring = 10, autumn = 100), "m3"),
-  dilution = 2
+  dilution = 2,
+  warn_missing_Koc = TRUE
 )
 }
 \arguments{
@@ -26,7 +27,9 @@ PEC_sw_exposit_drainage(
 \item{interception}{The fraction intercepted by the crop}
 
 \item{Koc}{The sorption coefficient to soil organic carbon used to determine the mobility. A trigger
-value of 550 L/kg is used in order to decide if Koc >> 500.}
+value of 550 L/kg is used in order to decide if Koc >> 500. By default the
+function will issue a warning if Koc is missing unless \code{warn_missing_Koc}
+is FALSE, which might be usefull for the processing of large datasets.}
 
 \item{mobility}{Overrides what is determined from the Koc.}
 
@@ -57,7 +60,10 @@ compounds ("Gefährdungsgruppen"), only one distinction is made in the
 calculations, between compounds with low mobility (group 1) and compounds
 with modest to high mobility (groups 2, 3 and 4). In this implementation,
 the group is derived only from the Koc, if not given explicitly. For
-details, see the discussion of the function arguments below.
+details, see the discussion of the function arguments below. The worksheet
+"Konzept Drainage" describes the season spring (or spring/summer) as lasting from
+April 1 to October 31 and the season autumn (or autumn/winter/early spring) as
+November 1 to March 31.
 It is recommened to specify the arguments \code{rate}, \code{Koc}, \code{DT50}, \code{t_drainage},
 \code{V_ditch} and \code{V_drainage} using \link[units:units]{units::units} from the \code{units} package.
 }

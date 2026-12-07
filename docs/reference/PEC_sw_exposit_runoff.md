@@ -15,7 +15,8 @@ PEC_sw_exposit_runoff(
   exposit_reduction_version = c("3.02", "3.01a", "3.01a2", "2.0"),
   V_ditch = set_units(30, "m3"),
   V_event = set_units(100, "m3"),
-  dilution = 2
+  dilution = 2,
+  warn_missing_Koc = TRUE
 )
 ```
 
@@ -37,7 +38,10 @@ Excel 3.02 spreadsheet available from
 
 - Koc:
 
-  The sorption coefficient to soil organic carbon
+  The sorption coefficient to soil organic carbon. By default the
+  function will issue a warning when Koc is missing unless
+  `warn_missing_Koc` is FALSE, which might be useful for the processing
+  of large datasets.
 
 - DT50:
 

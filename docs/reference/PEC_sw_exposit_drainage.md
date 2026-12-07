@@ -7,8 +7,11 @@ distinction is made in the calculations, between compounds with low
 mobility (group 1) and compounds with modest to high mobility (groups 2,
 3 and 4). In this implementation, the group is derived only from the
 Koc, if not given explicitly. For details, see the discussion of the
-function arguments below. It is recommened to specify the arguments
-`rate`, `Koc`, `DT50`, `t_drainage`, `V_ditch` and `V_drainage` using
+function arguments below. The worksheet "Konzept Drainage" describes the
+season spring (or spring/summer) as lasting from April 1 to October 31
+and the season autumn (or autumn/winter/early spring) as November 1 to
+March 31. It is recommened to specify the arguments `rate`, `Koc`,
+`DT50`, `t_drainage`, `V_ditch` and `V_drainage` using
 [units::units](https://r-quantities.github.io/units/reference/units.html)
 from the `units` package.
 
@@ -24,7 +27,8 @@ PEC_sw_exposit_drainage(
   t_drainage = set_units(3, "days"),
   V_ditch = set_units(30, "m3"),
   V_drainage = set_units(c(spring = 10, autumn = 100), "m3"),
-  dilution = 2
+  dilution = 2,
+  warn_missing_Koc = TRUE
 )
 ```
 
@@ -47,7 +51,9 @@ Excel 3.02 spreadsheet available from
 
   The sorption coefficient to soil organic carbon used to determine the
   mobility. A trigger value of 550 L/kg is used in order to decide if
-  Koc \>\> 500.
+  Koc \>\> 500. By default the function will issue a warning if Koc is
+  missing unless `warn_missing_Koc` is FALSE, which might be usefull for
+  the processing of large datasets.
 
 - mobility:
 
