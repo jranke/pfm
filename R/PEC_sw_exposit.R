@@ -153,7 +153,10 @@ PEC_sw_exposit_runoff <- function(rate, interception = 0, Koc,
 #' calculations, between compounds with low mobility (group 1) and compounds
 #' with modest to high mobility (groups 2, 3 and 4). In this implementation,
 #' the group is derived only from the Koc, if not given explicitly. For
-#' details, see the discussion of the function arguments below.
+#' details, see the discussion of the function arguments below. The worksheet
+#' "Konzept Drainage" describes the season spring (or spring/summer) as lasting from
+#' April 1 to October 31 and the season autumn (or autumn/winter/early spring) as
+#' November 1 to March 31. 
 
 #' It is recommened to specify the arguments `rate`, `Koc`, `DT50`, `t_drainage`, 
 #' `V_ditch` and `V_drainage` using [units::units] from the `units` package.
