@@ -1,6 +1,6 @@
 ## version 0.6.5
 
-- R/PEC_sw_exposit.R: Support missing Koc in drainage function. Instead of an error, an `NA` value is returned, with a warning. Such a warning is also added to the runoff function.
+- R/PEC_sw_exposit.R: Support missing Koc in drainage function. Instead of an error, an `NA` value is returned, with a warning. Such a warning is also added to the runoff function. For the drainage periods "spring" and "autumn", the dates given in the Exposit documentation (spring/summer lasting from April 1 to October 31, autumn/winter from November 1 to March 31) are added to our documentation.
 - Add a `one_box` method for `mkinmod` objects to facilitate generating `sawtooth` curves also for metabolites
 - R/pfm_degradation.R: Fix using an mkinmod model and add an SFO-SFO example
 - R/PEC_sw_drift.R: Support specifying units for distances and widths using the units package.
